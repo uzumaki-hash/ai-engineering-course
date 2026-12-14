@@ -1,0 +1,11 @@
+test_bad_data (__main__.Checks.test_bad_data) ... ok
+test_categories (__main__.Checks.test_categories) ... ok
+test_normalization (__main__.Checks.test_normalization) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+Value error, Код оборудования отсутствует в реестре
+Input should be 'низкий', 'средний' or 'высокий'
+Field required
