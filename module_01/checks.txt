@@ -1,10 +1,13 @@
 test_backup (__main__.Checks.test_backup) ... ok
+test_local_backup (__main__.Checks.test_local_backup) ... ok
 test_primary (__main__.Checks.test_primary) ... ok
 test_unavailable (__main__.Checks.test_unavailable) ... ok
 
 ----------------------------------------------------------------------
-Ran 3 tests in 0.002s
+Ran 4 tests in 0.002s
 
 OK
 GigaChat недоступен (TimeoutError). Пробую HuggingFace.
+GigaChat недоступен (TimeoutError). Пробую HuggingFace.
+Hugging Face API вернул HTTP 402. Запускаю локальный резерв.
 GigaChat недоступен (TimeoutError). Пробую HuggingFace.

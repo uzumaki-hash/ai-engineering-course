@@ -8,6 +8,7 @@ from gigachat import GigaChat
 from openai import OpenAI
 
 import token_tracker
+import local_llm
 
 # Ключи берутся из .env в корне проекта (создан в Занятии 1)
 load_dotenv(Path(__file__).parent.parent / ".env")
@@ -103,8 +104,15 @@ def ask_llm(question: str) -> tuple:
         provider = "GigaChat"
     except Exception as error:
         print(f"GigaChat недоступен ({type(error).__name__}). Пробую HuggingFace.")
-        result = call_huggingface(question)
-        provider = "HuggingFace"
+        try:
+            result = call_huggingface(question)
+            provider = "HuggingFace"
+        except Exception as backup_error:
+            if getattr(backup_error, "status_code", None) != 402 or not local_llm.available():
+                raise
+            print("Hugging Face API вернул HTTP 402. Запускаю локальный резерв.")
+            result = local_llm.ask_local(question, max_tokens=MAX_TOKENS)
+            provider = "Qwen2.5-1.5B-Instruct, локально"
     return result, provider, time.perf_counter() - start
 
 
