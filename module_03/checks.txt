@@ -1,0 +1,9 @@
+test_filter (__main__.Checks.test_filter) ... ok
+test_generation (__main__.Checks.test_generation) ... ok
+test_overlap (__main__.Checks.test_overlap) ... ok
+test_sources (__main__.Checks.test_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
