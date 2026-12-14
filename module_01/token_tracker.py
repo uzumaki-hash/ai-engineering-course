@@ -1,7 +1,7 @@
 """
 Модуль 1 — учёт токенов.
 
-Зачем: у GigaChat есть бесплатный лимит (900 000 токенов). Каждый вызов модели
+Для сравнения взят условный учебный бюджет в 900 000 токенов. Каждый вызов модели
 его расходует. В проде расход токенов — это деньги, поэтому его считают всегда.
 
 Этот файл трогать не нужно. llm_client.py вызывает record(...) после каждого
@@ -14,7 +14,7 @@
 import json
 from pathlib import Path
 
-# Бесплатный лимит GigaChat Lite (вход + выход)
+# Условный бюджет учебного эксперимента (вход + выход). Это не баланс аккаунта.
 FREE_LIMIT_TOKENS = 900_000
 
 WARN_AT = 0.75   # 75% лимита — предупреждение
@@ -91,7 +91,7 @@ def record(provider: str, prompt_tokens: int, completion_tokens: int, quiet: boo
     if ratio >= ALERT_AT:
         print(f"   [!] Осталось {_fmt(remaining)} токенов из {_fmt(FREE_LIMIT_TOKENS)}. Экономь запросы.")
     elif ratio >= WARN_AT:
-        print(f"   [!] Использовано {ratio * 100:.0f}% бесплатного лимита.")
+        print(f"   [!] Использовано {ratio * 100:.0f}% учебного бюджета.")
 
 
 def print_report() -> None:
@@ -105,7 +105,7 @@ def print_report() -> None:
     print("РАСХОД ТОКЕНОВ")
     print("=" * 60)
     print(f"  Использовано : {_fmt(used)} токенов ({ratio:.1f}% лимита)")
-    print(f"  Осталось     : {_fmt(remaining)} токенов")
+    print(f"  По плану ещё : {_fmt(remaining)} токенов")
     print(f"  Вызовов всего: {_stats['calls']}")
     if _session_calls:
         print(f"  В этом запуске: {_fmt(_session_tokens)} токенов ({_calls(_session_calls)})")
