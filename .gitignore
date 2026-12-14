@@ -14,6 +14,6 @@ qdrant_db/
 index_manifest.json
 runs/
 qdrant_chunks/
-data/sources/
+**/data/sources/
 *.pdf
 **/data/corpus/EXT-*.json
