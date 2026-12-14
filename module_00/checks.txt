@@ -1,0 +1,7 @@
+test_missing (__main__.Checks.test_missing) ... ok
+test_providers (__main__.Checks.test_providers) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK

@@ -1,0 +1,9 @@
+test_classifier (__main__.Checks.test_classifier) ... ok
+test_dialog (__main__.Checks.test_dialog) ... ok
+test_no_model (__main__.Checks.test_no_model) ... ok
+test_routes (__main__.Checks.test_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.078s
+
+OK

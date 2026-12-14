@@ -1,0 +1,11 @@
+test_classification (__main__.Checks.test_classification) ... ok
+test_context (__main__.Checks.test_context) ... ok
+test_judge (__main__.Checks.test_judge) ... ok
+test_restore (__main__.Checks.test_restore) ... ok
+test_versions (__main__.Checks.test_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+Размер / перекрытие | чанков | верно по разметке | верно по судье
