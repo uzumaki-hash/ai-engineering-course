@@ -99,7 +99,7 @@ def llm_judge(question: str, context: str, answer_text: str) -> dict:
             raise ValueError("Нет вердикта или обоснования")
         return data
     except Exception as error:
-        return {"overall_verdict": "error", "reason": str(error)}
+        return {"overall_verdict": "error", "reason": type(error).__name__}
 
 
 # ====================================================================
