@@ -4,6 +4,6 @@ test_no_model (__main__.Checks.test_no_model) ... ok
 test_routes (__main__.Checks.test_routes) ... ok
 
 ----------------------------------------------------------------------
-Ran 4 tests in 0.078s
+Ran 4 tests in 0.118s
 
 OK
