@@ -1,6 +1,7 @@
 """Сравнение расхода токенов и задержки двух LLM."""
 import os
 import time
+import local_llm
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -69,6 +70,7 @@ def main():
     print("=" * 60)
     print()
 
+    print(QUESTION)
     gigachat_result = None
     hf_result = None
 
@@ -83,7 +85,10 @@ def main():
         model_name = os.getenv("HF_MODEL", "meta-llama/Llama-3.3-70B-Instruct")
         print_result(f"HuggingFace ({model_name})", hf_result)
     except Exception as e:
-        print(f"HuggingFace ошибка: {type(e).__name__}\n")
+        print(f"Hugging Face API: {type(e).__name__}, HTTP {getattr(e, 'status_code', '—')}")
+        if getattr(e, "status_code", None) == 402 and local_llm.available():
+            print("Отдельный замер на CPU. Время включает загрузку модели.")
+            print_result("Qwen2.5-1.5B-Instruct, локально", local_llm.ask_local(QUESTION))
 
     if gigachat_result and hf_result:
         print("=" * 60)
